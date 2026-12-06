@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#ff6fa8">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" href="../../icons/icon-192.png">
+  <title>Devoirs du 7 décembre</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="retour" href="../../">⬅ Retour aux dossiers</a>
+  <header class="entete">
+    <h1>Lundi 7 décembre</h1>
+    <p>Appuie sur 🔊 pour écouter. C'est parti !</p>
+  </header>
+
+  <nav class="onglets">
+    <button type="button" data-onglet="devoirs" class="actif">📋 Les devoirs</button>
+    <button type="button" data-onglet="entrainement">🎮 Entraînement</button>
+  </nav>
+  <main id="devoirs" class="exercices"></main>
+  <main id="exercices" class="exercices" hidden></main>
+  <div id="score" class="score" hidden></div>
+
+  <script src="../../assets/lecons.js"></script>
+  <script>
+    const carte = c => `<span style="display:inline-block;border:2px solid #bbb;border-radius:8px;padding:6px 16px;margin:4px;background:#fff;font-size:1.3em">${c}</span>`;
+
+    const alfi = {
+      1: "Alfi et Dina se baladent dans le zoo de Paris. Il y a des lamas, des zébus et des ours. Un lama s'échappe et vole le bidule de Dina. Alfi retire le bidule de la bouche de l'animal. OUIIIIZZZZ !",
+      2: "Alfi et Dina se baladent dans le zoo de Paris. Il y a des zébus, des lamas et des ours. Un lama s'échappe et vole le bidule de Dina. « Il est là ! Dans la bouche du lama ! » hurle Dina. Alfi retire le bidule de la bouche de l'animal. Ouf ! OUIIIIZZZZ !",
+      3: "Matéo adore les hippopotames alors, pour Alfi, pas de doute, Matéo est dans le zoo de Paris. Alfi et Dina se baladent parmi les zébus, les lamas, les ours et les aras du zoo. Un lama s'échappe, arrache le bidule des pattes de Dina et le lui vole. « Zut ! Le bidule ! Il est là ! Dans la bouche du lama ! » hurle Dina. Alfi retire le bidule de la bouche de l'animal. Ouf ! Hélas, Matéo n'est pas dans le zoo. Ils remuent le bidule. OUIIIIZZZZ !",
+    };
+    // Version lue à voix haute (sans les ZZZZ, que la voix lit mal).
+    const lu = t => t.replace(/OUIIIIZZZZ/g, "Ouizzz");
+
+    const rouge = m => `<span style="color:#d03030">${m}</span>`;
+
+    window.DEVOIRS = [
+      {
+        titre: "📝 Pour le lundi 7 décembre",
+        html: `<ul>
+          <li>Relire <b>p 41</b></li>
+          <li>CM : <b>D5</b></li>
+          <li>Leçon <b>GM1</b></li>
+          <li>Revoir <b>O1</b> jusqu'à la <b>liste 10</b> : évaluation</li>
+          <li>Signer cahier</li>
+          <li>Dictée <b>Z – C</b></li>
+        </ul>`,
+      },
+      {
+        titre: "🔢 Calcul mental D5 (période 2)",
+        html: `<p><i>Les calculs se font de tête à l'oral (sans limite de temps mais en essayant d'être le plus rapide possible). Ne faites pas les listes en avance, l'entraînement doit être régulier et il suit une progression de travail en classe.</i></p>
+          <p>Thème 5 : Doubles et moitiés – Compléments à 10 – Comparer les nombres</p>
+          <p><b>Liste D :</b></p>
+          <p class="gros">Quels calculs font 10 ?</p>
+          <p>${["6 + 3", "8 + 2", "4 + 6", "1 + 9", "4 + 5", "2 + 6", "5 + 3", "3 + 7"].map(carte).join(" ")}</p>`,
+      },
+      {
+        titre: "📖 Lecture : manuel Alfi p 41 « Le zoo »",
+        html: `<p class="titre-lecon"><u>Le zoo</u></p>
+          <p>🥚</p><p class="gros">${alfi[1]}</p>
+          <p>🥚🥚</p><p class="gros">${alfi[2]}</p>
+          <p>🥚🥚🥚</p><p class="gros">${alfi[3]}</p>`,
+      },
+      {
+        titre: "✏️ Dictées Z et C (dictées période 2)",
+        html: `<p><i>Le groupe 🥚 apprend la première colonne + la colonne mots outils.<br>
+          Le groupe 🥚🥚 apprend la première colonne + la deuxième colonne + la colonne mots outils.<br>
+          Le groupe 🥚🥚🥚 apprend la deuxième + la troisième colonne + la colonne mots outils.</i></p>
+          <p><b>z</b></p>
+          <table class="tableau"><tr><td>🥚</td><td class="cursive gros">za - zi - zo - zu</td></tr>
+          <tr><td>+ 🥚🥚</td><td class="cursive gros">zéro - douze</td></tr>
+          <tr><td>+ 🥚🥚🥚</td><td class="cursive gros">le lézard<br>Le zébu est ${rouge("dans")} le zoo.</td></tr></table>
+          <p><b>c</b></p>
+          <table class="tableau"><tr><td>🥚</td><td class="cursive gros">co - cou - cu - ac</td></tr>
+          <tr><td>+ 🥚🥚</td><td class="cursive gros">le café - ${rouge("les")} cubes</td></tr>
+          <tr><td>+ 🥚🥚🥚</td><td class="cursive gros">Carla adore courir ${rouge("dans")} le parc.</td></tr></table>`,
+      },
+      { titre: "🔤 Mots outils : leçon O1 (évaluation, listes 1 à 10)", html: window.LECONS.O1(10) },
+      {
+        titre: "📏 Leçon GM1",
+        html: `<p>La leçon GM1 est dans le cahier de leçons (pas encore de photo).</p>`,
+      },
+    ];
+
+    window.EXERCICES = [
+      // Calcul mental D5
+      {
+        type: "vraifaux",
+        titre: "🔟 Calcul mental D5 : ça fait 10 ?",
+        consigne: "Calcule dans ta tête. Si le calcul fait 10, appuie sur Vrai. Sinon, appuie sur Faux.",
+        questions: [
+          { q: carte("6 + 3"), vrai: false },
+          { q: carte("8 + 2"), vrai: true },
+          { q: carte("4 + 6"), vrai: true },
+          { q: carte("1 + 9"), vrai: true },
+          { q: carte("4 + 5"), vrai: false },
+          { q: carte("2 + 6"), vrai: false },
+          { q: carte("5 + 3"), vrai: false },
+          { q: carte("3 + 7"), vrai: true },
+        ],
+      },
+      {
+        type: "trous",
+        titre: "🏠 Les compléments à 10",
+        consigne: "Combien faut-il ajouter pour arriver à 10 ? Tu peux compter sur tes doigts !",
+        phrases: ["8 + [2] = 10", "4 + [6] = 10", "1 + [9] = 10", "3 + [7] = 10", "5 + [5] = 10", "[4] + 6 = 10", "[2] + 8 = 10", "0 + [10] = 10"],
+      },
+      {
+        type: "qcm",
+        titre: "🎯 Trouve le calcul qui fait 10",
+        consigne: "Un seul calcul fait 10. Lequel ?",
+        questions: [
+          { q: "Calcul 1", choix: ["5 + 4", "7 + 3", "6 + 2"], bonne: 1 },
+          { q: "Calcul 2", choix: ["9 + 1", "8 + 1", "3 + 3"], bonne: 0 },
+          { q: "Calcul 3", choix: ["2 + 7", "4 + 4", "6 + 4"], bonne: 2 },
+          { q: "Calcul 4", choix: ["5 + 5", "5 + 3", "4 + 5"], bonne: 0 },
+        ],
+      },
+
+      // Lecture p 41
+      { type: "histoire", titre: "📖 Écoute l'histoire (🥚)", texte: "Le zoo. " + lu(alfi[1]) },
+      { type: "histoire", titre: "📖 Écoute l'histoire (🥚🥚)", texte: "Le zoo. " + lu(alfi[2]) },
+      { type: "histoire", titre: "📖 Écoute l'histoire (🥚🥚🥚)", texte: "Le zoo. " + lu(alfi[3]) },
+      {
+        type: "qcm",
+        titre: "🦓 As-tu bien compris ?",
+        consigne: "Relis l'histoire et choisis la bonne réponse.",
+        questions: [
+          { q: "Où se baladent Alfi et Dina ?", choix: ["à la tour de Paris", "au zoo de Paris", "dans le parc"], bonne: 1 },
+          { q: "Quel animal s'échappe ?", choix: ["un lama", "un ours", "un zébu"], bonne: 0 },
+          { q: "Que vole l'animal ?", choix: ["un ballon", "une banane", "le bidule de Dina"], bonne: 2 },
+          { q: "Où est le bidule ?", choix: ["dans la bouche du lama", "dans l'eau", "sous un arbre"], bonne: 0 },
+          { q: "Qui retire le bidule ?", choix: ["Dina", "Alfi", "Matéo"], bonne: 1 },
+        ],
+      },
+      {
+        type: "vraifaux",
+        titre: "✅ Vrai ou faux ?",
+        consigne: "Réfléchis bien !",
+        questions: [
+          { q: "Il y a des zébus au zoo.", vrai: true },
+          { q: "Il y a des girafes au zoo.", vrai: false },
+          { q: "Dina hurle : « Il est là ! »", vrai: true },
+          { q: "Matéo est dans le zoo.", vrai: false },
+          { q: "Matéo adore les hippopotames.", vrai: true },
+        ],
+      },
+
+      // Dictées Z et C
+      {
+        type: "qcm",
+        titre: "👂 J'écoute la syllabe",
+        consigne: "Appuie sur 🔊 et choisis la syllabe que tu entends.",
+        questions: [
+          { q: "Syllabe 1", dire: "za", choix: ["sa", "za", "zo"], bonne: 1 },
+          { q: "Syllabe 2", dire: "zi", choix: ["zi", "si", "zu"], bonne: 0 },
+          { q: "Syllabe 3", dire: "zo", choix: ["za", "so", "zo"], bonne: 2 },
+          { q: "Syllabe 4", dire: "zu", choix: ["zu", "su", "zi"], bonne: 0 },
+          { q: "Syllabe 5", dire: "co", choix: ["cou", "co", "go"], bonne: 1 },
+          { q: "Syllabe 6", dire: "cou", choix: ["cou", "co", "cu"], bonne: 0 },
+          { q: "Syllabe 7", dire: "cu", choix: ["co", "ku", "cu"], bonne: 2 },
+          { q: "Syllabe 8", dire: "ac", choix: ["ac", "ca", "al"], bonne: 0 },
+        ],
+      },
+      {
+        type: "qcm",
+        titre: "🐝 J'entends « z » ou « s » ?",
+        consigne: "Appuie sur 🔊. Le mot commence par le son de l'abeille (zzz) ou du serpent (sss) ?",
+        questions: [
+          { q: "Mot 1", dire: "zéro", choix: ["🐝 zzz", "🐍 sss"], bonne: 0 },
+          { q: "Mot 2", dire: "soleil", choix: ["🐝 zzz", "🐍 sss"], bonne: 1 },
+          { q: "Mot 3", dire: "zèbre", choix: ["🐝 zzz", "🐍 sss"], bonne: 0 },
+          { q: "Mot 4", dire: "sac", choix: ["🐝 zzz", "🐍 sss"], bonne: 1 },
+          { q: "Mot 5", dire: "zoo", choix: ["🐝 zzz", "🐍 sss"], bonne: 0 },
+        ],
+      },
+      {
+        type: "dictee",
+        titre: "✏️ Dictée Z : je m'entraîne",
+        consigne: "Appuie sur 🔊 et écris ce que tu entends. Fais seulement les lignes de ton groupe !",
+        mots: [
+          { dire: "za", ecrire: "za" }, { dire: "zi", ecrire: "zi" }, { dire: "zo", ecrire: "zo" }, { dire: "zu", ecrire: "zu" },
+          { dire: "zéro", ecrire: "zéro" }, { dire: "douze", ecrire: "douze" },
+          { dire: "le lézard", ecrire: "le lézard" }, { dire: "Le zébu est dans le zoo.", ecrire: "Le zébu est dans le zoo." },
+        ],
+      },
+      {
+        type: "dictee",
+        titre: "✏️ Dictée C : je m'entraîne",
+        consigne: "Appuie sur 🔊 et écris ce que tu entends. Fais seulement les lignes de ton groupe !",
+        mots: [
+          { dire: "co", ecrire: "co" }, { dire: "cou", ecrire: "cou" }, { dire: "cu", ecrire: "cu" }, { dire: "ac", ecrire: "ac" },
+          { dire: "le café", ecrire: "le café" }, { dire: "les cubes", ecrire: "les cubes" },
+          { dire: "Carla adore courir dans le parc.", ecrire: "Carla adore courir dans le parc." },
+        ],
+      },
+
+      // Mots outils O1, évaluation listes 1 à 10
+      {
+        type: "qcm",
+        titre: "🔤 Le mot outil (O1, liste 10)",
+        consigne: "Appuie sur 🔊 et trouve le mot que tu entends.",
+        questions: [
+          { q: "Mot 1", dire: "avec", choix: ["avec", "elle", "vous"], bonne: 0 },
+          { q: "Mot 2", dire: "Bob se balade avec le bus.", choix: ["dans", "les", "avec"], bonne: 2 },
+        ],
+      },
+      {
+        type: "qcm",
+        titre: "🏆 Je révise pour l'évaluation (listes 1 à 10)",
+        consigne: "Appuie sur 🔊 et trouve le mot que tu entends, le plus vite possible !",
+        questions: [
+          { q: "Mot 1", dire: "un", choix: ["une", "un", "nous"], bonne: 1 },
+          { q: "Mot 2", dire: "il y a", choix: ["il y a", "c'est", "elle"], bonne: 0 },
+          { q: "Mot 3", dire: "et, comme papa et maman", choix: ["est", "et", "des"], bonne: 1 },
+          { q: "Mot 4", dire: "est, comme il est petit", choix: ["et", "les", "est"], bonne: 2 },
+          { q: "Mot 5", dire: "dans", choix: ["des", "dans", "avec"], bonne: 1 },
+          { q: "Mot 6", dire: "c'est", choix: ["c'est", "elle", "est"], bonne: 0 },
+          { q: "Mot 7", dire: "elle", choix: ["les", "une", "elle"], bonne: 2 },
+          { q: "Mot 8", dire: "les", choix: ["les", "des", "elle"], bonne: 0 },
+          { q: "Mot 9", dire: "vous", choix: ["nous", "vous", "avec"], bonne: 1 },
+          { q: "Mot 10", dire: "des", choix: ["dans", "les", "des"], bonne: 2 },
+        ],
+      },
+      {
+        type: "dictee",
+        titre: "✏️ Dictée de mots outils (comme l'évaluation)",
+        consigne: "Appuie sur 🔊 et écris le mot. Vérifie dans la leçon O1 après !",
+        mots: [
+          { dire: "un", ecrire: "un" }, { dire: "une", ecrire: "une" }, { dire: "il y a", ecrire: "il y a" },
+          { dire: "et, comme papa et maman", ecrire: "et" }, { dire: "est, comme il est petit", ecrire: "est" },
+          { dire: "dans", ecrire: "dans" }, { dire: "c'est", ecrire: "c'est|c’est" }, { dire: "elle", ecrire: "elle" },
+          { dire: "les", ecrire: "les" }, { dire: "des", ecrire: "des" },
+          { dire: "nous", ecrire: "nous" }, { dire: "vous", ecrire: "vous" }, { dire: "avec", ecrire: "avec" },
+        ],
+      },
+    ];
+  </script>
+  <script src="../../assets/exercices.js"></script>
+  <script src="../../assets/brouillon.js"></script>
+</body>
+</html>
