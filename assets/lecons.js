@@ -10,7 +10,33 @@
     "mais - jamais", "que-qui-parce que", "toujours", "donc", "mais - jamais", "quand - pourquoi",
   ];
 
+  // Pièces et billets dessinés (leçon GM1, réutilisables dans les exercices via window.MONNAIE).
+  const piece = (v, centimes) => {
+    const cuivre = centimes && v <= 5, euro = !centimes;
+    const fond = cuivre ? "#b87333" : euro ? (v === 2 ? "radial-gradient(#d4af37 55%,#c0c0c0 56%)" : "radial-gradient(#c0c0c0 55%,#d4af37 56%)") : "#d4af37";
+    const t = centimes ? 38 + v / 2 : 54;
+    return `<span style="display:inline-flex;align-items:center;justify-content:center;width:${t}px;height:${t}px;border-radius:50%;background:${fond};border:2px solid #8a6d1f;color:#222;font-weight:bold;font-size:14px;margin:3px;vertical-align:middle">${v}${centimes ? "c" : "€"}</span>`;
+  };
+  const couleurs = { 5: "#9aa7b0", 10: "#e08a7a", 20: "#6fa8dc", 50: "#f6b26b", 100: "#93c47d" };
+  const billet = v => `<span style="display:inline-flex;align-items:center;justify-content:center;width:84px;height:44px;border-radius:5px;background:${couleurs[v]};border:2px solid #555;color:#222;font-weight:bold;font-size:18px;margin:3px;vertical-align:middle">${v} €</span>`;
+  const argent = v => (v <= 2 ? piece(v) : billet(v));
+  window.MONNAIE = { piece, billet, argent };
+  const echange = (v, contre, texte) => `<tr><td>${argent(v)}</td><td>${texte ? "On peut m'échanger contre " : ""}${contre.map(argent).join("")}</td></tr>`;
+
   window.LECONS = {
+    GM1: `<p class="titre-lecon">La monnaie 1 <span>GM 1</span></p>
+      <p>Notre monnaie est « l'<u><b>euro</b></u> » et le « <u><b>centime d'euro</b></u> ». On l'utilise pour mesurer des <u>valeurs</u> et des <u>prix</u>.</p>
+      <p><b><u>Les centimes d'euros :</u></b> ${[1, 2, 5, 10, 20, 50].map(v => piece(v, true)).join("")}</p>
+      <p><b><u>Les euros :</u></b> ${piece(1)}${piece(2)}<br>${[5, 10, 20, 50, 100].map(billet).join("")}</p>
+      <table class="tableau">
+        ${echange(2, [1, 1], true)}
+        ${echange(5, [2, 2, 1])}
+        ${echange(10, [5, 5])}
+        ${echange(20, [10, 10])}
+        ${echange(50, [10, 10, 10, 10, 10])}
+        ${echange(100, Array(10).fill(10))}
+      </table>`,
+
     C8: `<p class="titre-lecon">Les maisons des nombres <span>C 8</span></p>
       <p>⚠️ <i>Tu dois connaître par cœur toutes les manières d'obtenir 1, 2, 3, 4, 5 et 6.</i></p>
       <div class="maisons-lecon">${[1, 2, 3, 4, 5, 6].map(n => maison(n, decompositions(n))).join("")}</div>

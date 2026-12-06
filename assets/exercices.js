@@ -67,7 +67,7 @@
     let essais = 0;
     choix.forEach((c, i) => {
       const b = document.createElement("button");
-      b.textContent = c;
+      if (/^\s*</.test(c)) b.innerHTML = c; else b.textContent = c; // un choix peut être un dessin HTML (pièces, billets…)
       b.onclick = () => {
         essais++;
         if (i === bonne) {
@@ -174,6 +174,8 @@
             ligne.appendChild(input);
             champs.push(input);
             total++;
+          } else if (/<[a-z]/i.test(morceau)) {
+            ligne.insertAdjacentHTML("beforeend", morceau); // dessin HTML (pièces, billets…)
           } else {
             ligne.appendChild(document.createTextNode(morceau));
           }

@@ -37,6 +37,7 @@
     // Version lue à voix haute (sans les ZZZZ, que la voix lit mal).
     const lu = t => t.replace(/OUIIIIZZZZ/g, "Ouizzz");
 
+    const M = window.MONNAIE;
     const rouge = m => `<span style="color:#d03030">${m}</span>`;
 
     window.DEVOIRS = [
@@ -81,10 +82,7 @@
           <tr><td>+ 🥚🥚🥚</td><td class="cursive gros">Carla adore courir ${rouge("dans")} le parc.</td></tr></table>`,
       },
       { titre: "🔤 Mots outils : leçon O1 (évaluation, listes 1 à 10)", html: window.LECONS.O1(10) },
-      {
-        titre: "📏 Leçon GM1",
-        html: `<p>La leçon GM1 est dans le cahier de leçons (pas encore de photo).</p>`,
-      },
+      { titre: "💶 Leçon GM1 : la monnaie 1", html: window.LECONS.GM1 },
     ];
 
     window.EXERCICES = [
@@ -237,6 +235,57 @@
           { dire: "dans", ecrire: "dans" }, { dire: "c'est", ecrire: "c'est|c’est" }, { dire: "elle", ecrire: "elle" },
           { dire: "les", ecrire: "les" }, { dire: "des", ecrire: "des" },
           { dire: "nous", ecrire: "nous" }, { dire: "vous", ecrire: "vous" }, { dire: "avec", ecrire: "avec" },
+        ],
+      },
+      // Leçon GM1 : la monnaie
+      {
+        type: "qcm",
+        titre: "💶 Pièce ou billet ?",
+        consigne: "Regarde bien : est-ce une pièce ou un billet ?",
+        questions: [
+          { q: M.argent(10), choix: ["une pièce", "un billet"], bonne: 1 },
+          { q: M.piece(2), choix: ["une pièce", "un billet"], bonne: 0 },
+          { q: M.argent(50), choix: ["une pièce", "un billet"], bonne: 1 },
+          { q: M.piece(20, true), choix: ["une pièce", "un billet"], bonne: 0 },
+        ],
+      },
+      {
+        type: "qcm",
+        titre: "🔄 Contre quoi on peut l'échanger ?",
+        consigne: "Trouve ce qui a la même valeur.",
+        questions: [
+          { q: M.argent(2), choix: [M.argent(1) + M.argent(1), M.argent(1), M.argent(5)], bonne: 0 },
+          { q: M.argent(10), choix: [M.argent(5), M.argent(5) + M.argent(5), M.argent(20)], bonne: 1 },
+          { q: M.argent(20), choix: [M.argent(10) + M.argent(5), M.argent(5) + M.argent(5), M.argent(10) + M.argent(10)], bonne: 2 },
+          { q: M.argent(5), choix: [M.argent(2) + M.argent(2) + M.argent(1), M.argent(2) + M.argent(2), M.argent(1) + M.argent(1)], bonne: 0 },
+        ],
+      },
+      {
+        type: "trous",
+        titre: "🧮 Combien de billets ?",
+        consigne: "Combien de billets de 10 € faut-il ?",
+        phrases: ["Pour faire 20 €, il faut [2] billets de 10 €.", "Pour faire 50 €, il faut [5] billets de 10 €.", "Pour faire 100 €, il faut [10] billets de 10 €."],
+      },
+      {
+        type: "trous",
+        titre: "👛 Combien d'argent dans le porte-monnaie ?",
+        consigne: "Compte tout l'argent et écris le total en euros.",
+        phrases: [
+          `${M.argent(2)}${M.argent(1)} = [3] €`,
+          `${M.argent(5)}${M.argent(2)} = [7] €`,
+          `${M.argent(10)}${M.argent(5)}${M.argent(1)} = [16] €`,
+          `${M.argent(20)}${M.argent(10)}${M.argent(2)} = [32] €`,
+        ],
+      },
+      {
+        type: "vraifaux",
+        titre: "🤔 Vrai ou faux ?",
+        consigne: "Réfléchis bien !",
+        questions: [
+          { q: "Notre monnaie, c'est l'euro.", vrai: true },
+          { q: "Le billet de 5 € vaut plus que le billet de 10 €.", vrai: false },
+          { q: "Il existe des pièces de 1 € et de 2 €.", vrai: true },
+          { q: "Il existe un billet de 3 €.", vrai: false },
         ],
       },
     ];
