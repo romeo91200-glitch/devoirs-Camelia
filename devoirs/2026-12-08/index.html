@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#ff6fa8">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" href="../../icons/icon-192.png">
+  <title>Devoirs du 8 décembre</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="retour" href="../../">⬅ Retour aux dossiers</a>
+  <header class="entete">
+    <h1>Mardi 8 décembre</h1>
+    <p>Appuie sur 🔊 pour écouter. C'est parti !</p>
+  </header>
+
+  <nav class="onglets">
+    <button type="button" data-onglet="devoirs" class="actif">📋 Les devoirs</button>
+    <button type="button" data-onglet="entrainement">🎮 Entraînement</button>
+  </nav>
+  <main id="devoirs" class="exercices"></main>
+  <main id="exercices" class="exercices" hidden></main>
+  <div id="score" class="score" hidden></div>
+
+  <script src="../../assets/lecons.js"></script>
+  <script>
+    const syllabes = ["pé", "ni", "zè", "chu", "ov", "dou", "bal", "tir"];
+    const mots = ["un lézard", "zéro", "la farine", "des balles", "un tapis", "la bouche", "les tartes", "une salade", "des numéros"];
+    const phrases = [
+      "Mahé dort <b>avec</b> le doudou.",
+      "Pour la fête, <b>les</b> amis portent <b>des</b> tartes.",
+      "Papa sort <b>les</b> pulls de Zoé de la machine.",
+    ];
+    const meli = [["pâle", "balle"], ["dort", "tord"], ["boule", "poule"], ["bulle", "pull"], ["tard", "dard"], ["purée", "buée"], ["tapis", "pirate"], ["port", "bord"], ["bouche", "douche"]];
+    const sansHtml = t => t.replace(/<[^>]+>/g, "");
+
+    window.DEVOIRS = [
+      {
+        titre: "📝 Pour le mardi 8 décembre",
+        html: `<ul>
+          <li>Relire <b>p 42</b></li>
+          <li>CM : <b>A6</b></li>
+        </ul>`,
+      },
+      {
+        titre: "🔢 Calcul mental A6 (période 2)",
+        html: `<p><i>Les calculs se font de tête à l'oral (sans limite de temps mais en essayant d'être le plus rapide possible). Ne faites pas les listes en avance, l'entraînement doit être régulier et il suit une progression de travail en classe.</i></p>
+          <p>Thème 6 : Connaissance des nombres jusqu'à 69 – Additionner / Soustraire</p>
+          <p><b>Liste A :</b></p>
+          <p class="gros">Compte jusqu'à 69.</p>`,
+      },
+      {
+        titre: "📖 Lecture : manuel Alfi p 42 « Révision-fluence »",
+        html: `<p class="gros">${syllabes.join(" &nbsp; ")}</p>
+          <p class="gros">${mots.join("<br>")}</p>
+          <p class="gros">${phrases.join("<br>")}</p>
+          <p><b>Méli-Mélo</b></p>
+          <p class="gros">${meli.map(p => p.join(" / ")).join("<br>")}</p>`,
+      },
+    ];
+
+    // Nombres en lettres jusqu'à 69 (pour la voix)
+    const unites = ["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"];
+    const diz = { 2: "vingt", 3: "trente", 4: "quarante", 5: "cinquante", 6: "soixante" };
+    const lettres = n => n < 20 ? unites[n] : diz[Math.floor(n / 10)] + (n % 10 === 0 ? "" : n % 10 === 1 ? " et un" : "-" + unites[n % 10]);
+
+    window.EXERCICES = [
+      // Calcul mental A6
+      {
+        type: "info",
+        titre: "🗣️ Calcul mental A6 : à l'oral",
+        texte: "<p>Compte à voix haute avec papa ou maman, le plus vite possible, de 1 jusqu'au bout de la liste A6 !</p><p>Ensuite, fais les jeux ci-dessous pour t'entraîner.</p>",
+      },
+      {
+        type: "trous",
+        titre: "➡️ Quel nombre vient après ?",
+        consigne: "Écris le nombre qui manque.",
+        phrases: ["27, 28, [29]", "39, 40, [41]", "48, 49, [50]", "53, 54, [55]", "58, 59, [60]", "61, 62, [63]", "66, 67, [68]", "67, 68, [69]"],
+      },
+      {
+        type: "trous",
+        titre: "⬅️ Quel nombre vient avant ?",
+        consigne: "Écris le nombre qui manque.",
+        phrases: ["[29], 30, 31", "[44], 45, 46", "[49], 50, 51", "[59], 60, 61", "[63], 64, 65", "[68], 69"],
+      },
+      {
+        type: "qcm",
+        titre: "👂 J'écoute le nombre",
+        consigne: "Appuie sur 🔊 et trouve le nombre que tu entends.",
+        questions: [
+          { q: "Nombre 1", dire: lettres(36), choix: ["63", "36", "26"], bonne: 1 },
+          { q: "Nombre 2", dire: lettres(52), choix: ["52", "25", "42"], bonne: 0 },
+          { q: "Nombre 3", dire: lettres(61), choix: ["16", "51", "61"], bonne: 2 },
+          { q: "Nombre 4", dire: lettres(47), choix: ["47", "74", "57"], bonne: 0 },
+          { q: "Nombre 5", dire: lettres(69), choix: ["59", "96", "69"], bonne: 2 },
+          { q: "Nombre 6", dire: lettres(58), choix: ["48", "58", "85"], bonne: 1 },
+          { q: "Nombre 7", dire: lettres(64), choix: ["64", "46", "54"], bonne: 0 },
+          { q: "Nombre 8", dire: lettres(41), choix: ["14", "31", "41"], bonne: 2 },
+        ],
+      },
+      {
+        type: "trous",
+        titre: "🔟 Je compte de 10 en 10",
+        consigne: "Complète la suite.",
+        phrases: ["10, 20, [30], 40, [50], [60]", "9, 19, 29, [39], [49], [59], [69]"],
+      },
+
+      // Lecture p 42
+      {
+        type: "histoire",
+        titre: "📖 Écoute la page 42",
+        texte: syllabes.join(". ") + ". " + mots.join(". ") + ". " + phrases.map(sansHtml).join(" "),
+      },
+      {
+        type: "qcm",
+        titre: "👂 J'écoute la syllabe",
+        consigne: "Appuie sur 🔊 et choisis la syllabe que tu entends.",
+        questions: [
+          { q: "Syllabe 1", dire: "pé", choix: ["bé", "pé", "pa"], bonne: 1 },
+          { q: "Syllabe 2", dire: "ni", choix: ["ni", "mi", "nu"], bonne: 0 },
+          { q: "Syllabe 3", dire: "zè", choix: ["sè", "zo", "zè"], bonne: 2 },
+          { q: "Syllabe 4", dire: "chu", choix: ["chu", "chou", "ju"], bonne: 0 },
+          { q: "Syllabe 5", dire: "dou", choix: ["tou", "dou", "do"], bonne: 1 },
+          { q: "Syllabe 6", dire: "bal", choix: ["pal", "bla", "bal"], bonne: 2 },
+          { q: "Syllabe 7", dire: "tir", choix: ["tir", "dir", "tri"], bonne: 0 },
+        ],
+      },
+      {
+        type: "qcm",
+        titre: "🔍 Je trouve le mot",
+        consigne: "Appuie sur 🔊 et trouve le mot que tu entends.",
+        questions: [
+          { q: "Mot 1", dire: "un lézard", choix: ["un lézard", "un renard", "un zéro"], bonne: 0 },
+          { q: "Mot 2", dire: "la farine", choix: ["la machine", "la farine", "la tartine"], bonne: 1 },
+          { q: "Mot 3", dire: "des balles", choix: ["des pulls", "des bulles", "des balles"], bonne: 2 },
+          { q: "Mot 4", dire: "un tapis", choix: ["un tapis", "un pirate", "un taxi"], bonne: 0 },
+          { q: "Mot 5", dire: "les tartes", choix: ["les pattes", "les tartes", "les cartes"], bonne: 1 },
+          { q: "Mot 6", dire: "une salade", choix: ["une salade", "une balade", "une malade"], bonne: 0 },
+          { q: "Mot 7", dire: "des numéros", choix: ["des zéros", "des numéros", "des lamas"], bonne: 1 },
+        ],
+      },
+      {
+        type: "qcm",
+        titre: "🌀 Méli-Mélo : écoute bien !",
+        consigne: "Les deux mots se ressemblent. Appuie sur 🔊 et choisis le bon.",
+        questions: [
+          { q: "Mot 1", dire: "balle", choix: ["pâle", "balle"], bonne: 1 },
+          { q: "Mot 2", dire: "dort", choix: ["dort", "tord"], bonne: 0 },
+          { q: "Mot 3", dire: "poule", choix: ["boule", "poule"], bonne: 1 },
+          { q: "Mot 4", dire: "pull", choix: ["bulle", "pull"], bonne: 1 },
+          { q: "Mot 5", dire: "tard", choix: ["tard", "dard"], bonne: 0 },
+          { q: "Mot 6", dire: "purée", choix: ["purée", "buée"], bonne: 0 },
+          { q: "Mot 7", dire: "pirate", choix: ["tapis", "pirate"], bonne: 1 },
+          { q: "Mot 8", dire: "bord", choix: ["port", "bord"], bonne: 1 },
+          { q: "Mot 9", dire: "douche", choix: ["bouche", "douche"], bonne: 1 },
+        ],
+      },
+      {
+        type: "trous",
+        titre: "🧩 Je complète la phrase",
+        consigne: "Relis les phrases de la page 42 et écris le mot qui manque.",
+        phrases: [
+          "Mahé dort avec le [doudou].",
+          "Pour la fête, les amis portent des [tartes].",
+          "Papa sort les pulls de Zoé de la [machine].",
+        ],
+      },
+      {
+        type: "vraifaux",
+        titre: "✅ Vrai ou faux ?",
+        consigne: "Relis les phrases et réfléchis bien !",
+        questions: [
+          { q: "Mahé dort avec le doudou.", vrai: true },
+          { q: "Les amis portent des salades.", vrai: false },
+          { q: "Papa sort les pulls de Zoé de la machine.", vrai: true },
+          { q: "C'est maman qui sort les pulls.", vrai: false },
+        ],
+      },
+    ];
+  </script>
+  <script src="../../assets/exercices.js"></script>
+  <script src="../../assets/brouillon.js"></script>
+</body>
+</html>
