@@ -21,6 +21,22 @@
   const billet = v => `<span style="display:inline-flex;align-items:center;justify-content:center;width:84px;height:44px;border-radius:5px;background:${couleurs[v]};border:2px solid #555;color:#222;font-weight:bold;font-size:18px;margin:3px;vertical-align:middle">${v} €</span>`;
   const argent = v => (v <= 2 ? piece(v) : billet(v));
   window.MONNAIE = { piece, billet, argent };
+
+  // Dizaines (barres) et unités (cubes) dessinées, pour les leçons N5 à N13 et les exercices (window.NOMBRES).
+  const barres = d => `<span style="white-space:nowrap">${'<span class="barre"></span>'.repeat(d)}</span>`;
+  const cubes = u => `<span class="cubes">${'<span class="cube"></span>'.repeat(u)}</span>`;
+  const dessin = n => `${barres(Math.floor(n / 10))} ${cubes(n % 10)}`;
+  const UNITES = ["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"];
+  const DIZ = { 2: "vingt", 3: "trente", 4: "quarante", 5: "cinquante", 6: "soixante" };
+  const lettres = n => n < 20 ? UNITES[n] : DIZ[Math.floor(n / 10)] + (n % 10 === 0 ? "" : n % 10 === 1 ? "-et-un" : "-" + UNITES[n % 10]);
+  const pieces = { 1: [1], 2: [2], 3: [2, 1], 4: [2, 2], 5: [5], 6: [5, 1], 7: [5, 2], 8: [5, 2, 1], 9: [5, 2, 2] };
+  window.NOMBRES = { barres, cubes, dessin, lettres };
+  const famille = (d, nom, billets, avecArgent) => `<p class="titre-lecon">Les nombres de la famille du ${d * 10} <span>N ${{ 2: 5, 3: 10, 4: 11, 5: 12, 6: 13 }[d]}</span></p>
+      <p class="gros">${d * 10} &nbsp; ${nom} &nbsp; <span class="cursive">${nom}</span> &nbsp; ${barres(d)} ${billets}</p>
+      <table class="tableau">${Array.from({ length: 9 }, (_, i) => {
+        const n = d * 10 + i + 1;
+        return `<tr><td>${n}</td><td>${lettres(n)}</td><td style="white-space:nowrap">${d * 10} + ${i + 1}</td><td>${avecArgent ? billets + pieces[i + 1].map(argent).join("") : dessin(n)}</td></tr>`;
+      }).join("")}</table>${d === 2 ? `<p><i>Photo floue : leçon refaite sur le modèle des familles du 30 au 60.</i></p>` : ""}`;
   const echange = (v, contre, texte) => `<tr><td>${argent(v)}</td><td>${texte ? "On peut m'échanger contre " : ""}${contre.map(argent).join("")}</td></tr>`;
 
   window.LECONS = {
@@ -121,6 +137,31 @@
       <p><b>Ranger</b> les nombres du plus petit au plus grand, c'est ranger les quantités qu'ils représentent dans <u>l'ordre croissant</u>.</p>
       <p><b>Ranger</b> les nombres du plus grand au plus petit, c'est ranger les quantités qu'ils représentent dans <u>l'ordre décroissant</u>.</p>
       <p>L'ordre croissant : 🐭 🦁 🦒 &nbsp;&nbsp; L'ordre décroissant : 🦒 🦁 🐭</p>`,
+
+    N5: famille(2, "vingt", `${argent(10)}${argent(10)}`, true),
+
+    N7: `<p class="titre-lecon">Les diverses représentations d'un nombre <span>N 7</span></p>
+      <p class="gros" style="text-align:center"><b style="border:2px solid #999;padding:4px 14px">24</b></p>
+      <table class="tableau"><tr><td>🎴</td><td>${dessin(24)}</td></tr>
+        <tr><td>d u</td><td><table class="tableau du"><tr><td>d</td><td>u</td></tr><tr><td>2</td><td>4</td></tr></table></td></tr>
+        <tr><td>→</td><td class="gros">2 dizaines 4 unités</td></tr>
+        <tr><td>→</td><td class="gros">2d 4u</td></tr>
+        <tr><td>→</td><td class="gros">4u 2d</td></tr>
+        <tr><td>→</td><td class="gros cursive">vingt-quatre</td></tr>
+        <tr><td>→</td><td class="gros">10 + 10 + 4</td></tr>
+        <tr><td>→</td><td class="gros">20 + 4</td></tr></table>
+      <p class="bulle"><b>24</b> : 2 = <b>chiffre</b> des <u>dizaines</u> &nbsp;·&nbsp; 4 = <b>chiffre</b> des <u>unités</u> &nbsp;·&nbsp; 24 = <b>nombre</b> d'<u>unités</u></p>`,
+
+    N9: `<p class="titre-lecon">Le tableau des nombres <span>N</span></p>
+      <table class="tableau grille100">${Array.from({ length: 10 }, (_, l) => `<tr>${Array.from({ length: 10 }, (_, c) => `<td>${l * 10 + c}</td>`).join("")}</tr>`).join("")}</table>
+      <p>Dans le tableau des nombres, les nombres sont rangés en ligne par famille, c'est-à-dire par leur nombre de <b>dizaines</b>. Cette organisation permet de faire des calculs facilement.</p>
+      <p><i>Exemple :</i></p>
+      <p class="gros" style="text-align:center">37<br>↑ −10<br>46 ←−1— 47 —+1→ 48<br>↓ +10<br>57</p>`,
+
+    N10: famille(3, "trente", "", false),
+    N11: famille(4, "quarante", `${argent(20)}${argent(20)}`, false),
+    N12: famille(5, "cinquante", `${argent(50)}`, false),
+    N13: famille(6, "soixante", `${argent(50)}${argent(10)}`, true),
 
     C1: `<p class="titre-lecon">Additionner <span>C 1</span></p>
       <p><b>Additionner</b> ça veut dire <b><u>ajouter</u></b> une quantité avec une ou des autre(s). La quantité <b>augmente</b>.</p>
