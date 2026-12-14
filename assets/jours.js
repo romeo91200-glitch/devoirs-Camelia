@@ -2,6 +2,7 @@
 // La date est celle où les devoirs sont à rendre. Le prochain dossier (après aujourd'hui)
 // clignote sur la page d'accueil avec « Devoirs du jour ».
 window.JOURS = [
+  { date: "2026-12-15", titre: "Calcul mental A7 la monnaie, lecture p 46, révision évaluation calcul mental C3 à C8" },
   { date: "2026-12-14", titre: "Calcul mental D6, je révise 4, évaluation sur les nombres jusqu'à 69 (N1 à N13)" },
   { date: "2026-12-08", titre: "Calcul mental A6, lecture p 42 révision-fluence" },
   { date: "2026-12-07", titre: "Calcul mental D5, lecture p 41 « Le zoo », dictées Z et C, évaluation mots outils O1, leçon GM1 la monnaie" },

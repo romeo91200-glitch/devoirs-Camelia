@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#ff6fa8">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" href="../../icons/icon-192.png">
+  <title>Devoirs du 15 décembre</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <a class="retour" href="../../">⬅ Retour aux dossiers</a>
+  <header class="entete">
+    <h1>Mardi 15 décembre</h1>
+    <p>Appuie sur 🔊 pour écouter. C'est parti !</p>
+  </header>
+
+  <nav class="onglets">
+    <button type="button" data-onglet="devoirs" class="actif">📋 Les devoirs</button>
+    <button type="button" data-onglet="entrainement">🎮 Entraînement</button>
+  </nav>
+  <main id="devoirs" class="exercices"></main>
+  <main id="exercices" class="exercices" hidden></main>
+  <div id="score" class="score" hidden></div>
+
+  <script src="../../assets/lecons.js"></script>
+  <script>
+    const L = window.LECONS, { lettres } = window.NOMBRES, { argent } = window.MONNAIE;
+    const bleu = t => `<span style="color:#1e88c8">${t}</span>`;
+    const sansHtml = t => t.replace(/<[^>]+>/g, "");
+    const niveau1 = {
+      syllabes: ["fri", "dra", "bre", "cru", "vri", "pré", "tro", "frè", "dru", "bra"],
+      mots: ["des frites", "un livre", "le crabe", "un drap"],
+      phrases: ["Bruno trouve une prune."],
+    };
+    const niveau2 = {
+      syllabes: ["fri", "dra", "bre", "cru", "vre", "trou", "pro", "crè", "vri", "brou", "car", "zè", "bo", "di", "tu", "va", "pe", "mou", "chè", "fi"],
+      mots: ["un livre", "le crabe", "un drap", "triste", "des frites", "propre", "ouvrir", "le frère"],
+      phrases: ["Dans l'arbre, Bruno trouve une prune.", "Il y a une brebis dans le pré."],
+    };
+    const niveau3 = {
+      syllabes: niveau2.syllabes,
+      mots: ["un livre", "le crabe", "un drap", "triste", "des frites", "propre", "le frère", "le trône", "couvrir", "le crocodile"],
+      phrases: ["Bruno récolte des prunes très mûres dans l'arbre.", "Des brebis et des chèvres broutent dans le pré.", "Frida adore les crêpes avec de la crème, même si elle les préfère avec du sucre."],
+    };
+    const niveau = (n, emoji) => `<p><b>${emoji}</b></p>
+      <p class="gros">${n.syllabes.join(" &nbsp; ")}</p>
+      <p class="gros">${n.mots.join(" &nbsp;·&nbsp; ")}</p>
+      <p class="gros">${n.phrases.join("<br>")}</p>`;
+    const boite = t => `<span style="display:inline-block;border:2px solid #333;border-radius:4px;padding:4px 8px;margin:4px;vertical-align:middle">${t}</span>`;
+
+    window.DEVOIRS = [
+      {
+        titre: "📝 Pour le mardi 15 décembre",
+        html: `<ul>
+          <li>Relire <b>p 46</b></li>
+          <li>CM : <b>A7</b></li>
+          <li>Évaluation calcul mental <b>jeudi</b> ⇒ revoir <b>C3 à 8 + 13</b></li>
+        </ul>`,
+      },
+      {
+        titre: "📖 Lecture : manuel Alfi p 46 « br cr dr fr pr tr vr »",
+        html: `<p class="gros">un ar${bleu("bre")} · le ${bleu("cr")}abe · un ca${bleu("dr")}e · des ${bleu("fr")}ites · la ${bleu("pr")}une · ${bleu("tr")}iste · le li${bleu("vr")}e</p>
+          ${niveau(niveau1, "🥚")}${niveau(niveau2, "🥚🥚")}${niveau(niveau3, "🥚🥚🥚")}`,
+      },
+      {
+        titre: "🔢 Calcul mental A7 (période 2)",
+        html: `<p><i>Les calculs se font de tête à l'oral (sans limite de temps mais en essayant d'être le plus rapide possible). Ne faites pas les listes en avance, l'entraînement doit être régulier et il suit une progression de travail en classe.</i></p>
+          <p>Thème 7 : Calculer avec la monnaie – Connaissance des nombres jusqu'à 69</p>
+          <p><b>Liste A :</b></p>
+          <p>${boite(argent(2) + argent(1))} ${boite(argent(5) + argent(2))} ${boite(argent(10) + argent(2))}</p>`,
+      },
+      { titre: "➕ C3 : Ajouter 1, enlever 1", html: L.C3 },
+      { titre: "➕ C4 : Les doubles", html: L.C4 },
+      { titre: "➗ C5 : Les moitiés", html: L.C5 },
+      { titre: "🏠 C8 : Les maisons des nombres", html: L.C8 },
+      {
+        titre: "📸 Il manque des leçons",
+        html: `<p><i>Pour papa ou maman :</i> les leçons C6, C7 et C13 ne sont pas encore sur le site. Envoie une photo pour que je les ajoute avant jeudi.</p>`,
+      },
+    ];
+
+    window.EXERCICES = [
+      // Calcul mental A7 : la monnaie
+      {
+        type: "info",
+        titre: "🗣️ Calcul mental A7 : à l'oral",
+        texte: "<p>Regarde les 3 cases de la liste A7 dans « Les devoirs ». Dis à papa ou maman combien d'argent il y a dans chaque case, le plus vite possible !</p><p>Ensuite, joue à la marchande ci-dessous. 🛍️</p>",
+      },
+      {
+        type: "trous",
+        titre: "💶 Combien d'argent ?",
+        consigne: "Compte l'argent et écris combien il y a d'euros.",
+        phrases: [
+          `${argent(2)}${argent(1)} = [3] €`,
+          `${argent(5)}${argent(2)} = [7] €`,
+          `${argent(10)}${argent(2)} = [12] €`,
+          `${argent(2)}${argent(2)} = [4] €`,
+          `${argent(10)}${argent(5)} = [15] €`,
+          `${argent(5)}${argent(1)}${argent(1)} = [7] €`,
+          `${argent(10)}${argent(10)}${argent(1)} = [21] €`,
+          `${argent(20)}${argent(5)}${argent(2)} = [27] €`,
+          `${argent(20)}${argent(20)}${argent(10)} = [50] €`,
+          `${argent(50)}${argent(10)}${argent(5)}${argent(2)} = [67] €`,
+        ],
+      },
+      {
+        type: "qcm",
+        titre: "🛍️ Je paie juste",
+        consigne: "Quelle case a juste le bon prix ?",
+        questions: [
+          { q: "🍎 La pomme coûte 3 €.", dire: "La pomme coûte trois euros.", choix: [argent(2) + argent(2), argent(2) + argent(1), argent(5)], bonne: 1 },
+          { q: "🧸 Le nounours coûte 8 €.", dire: "Le nounours coûte huit euros.", choix: [argent(5) + argent(2) + argent(1), argent(5) + argent(2), argent(10)], bonne: 0 },
+          { q: "📕 Le livre coûte 12 €.", dire: "Le livre coûte douze euros.", choix: [argent(10) + argent(1), argent(5) + argent(5) + argent(1), argent(10) + argent(2)], bonne: 2 },
+          { q: "⚽ Le ballon coûte 15 €.", dire: "Le ballon coûte quinze euros.", choix: [argent(10) + argent(5), argent(10) + argent(2) + argent(2), argent(5) + argent(5)], bonne: 0 },
+          { q: "🎨 La peinture coûte 25 €.", dire: "La peinture coûte vingt-cinq euros.", choix: [argent(20) + argent(2) + argent(2), argent(20) + argent(5), argent(10) + argent(10)], bonne: 1 },
+          { q: "🚲 Le vélo coûte 60 €.", dire: "Le vélo coûte soixante euros.", choix: [argent(50) + argent(5), argent(20) + argent(20) + argent(10), argent(50) + argent(10)], bonne: 2 },
+        ],
+      },
+      {
+        type: "qcm",
+        titre: "⚖️ Qui a le plus d'argent ?",
+        consigne: "Compte bien les deux cases et choisis celle qui a le plus d'argent.",
+        questions: [
+          { q: "Compare :", choix: [argent(5), argent(2) + argent(2)], bonne: 0 },
+          { q: "Compare :", choix: [argent(5) + argent(2), argent(10)], bonne: 1 },
+          { q: "Compare :", choix: [argent(10) + argent(2), argent(5) + argent(5)], bonne: 0 },
+          { q: "Compare :", choix: [argent(20), argent(10) + argent(5) + argent(2)], bonne: 0 },
+          { q: "Compare :", choix: [argent(20) + argent(1), argent(10) + argent(10) + argent(2)], bonne: 1 },
+        ],
+      },
+
+      // Lecture p 46
+      {
+        type: "histoire",
+        titre: "📖 Écoute la page 46",
+        texte: niveau3.syllabes.join(". ") + ". " + niveau3.mots.join(". ") + ". " + niveau3.phrases.join(" "),
+      },
+      {
+        type: "qcm",
+        titre: "👂 J'écoute la syllabe",
+        consigne: "Appuie sur 🔊 et choisis la syllabe que tu entends. Attention, les lettres jouent à cache-cache !",
+        questions: [
+          { q: "Syllabe 1", dire: "fri", choix: ["fir", "fri", "fi"], bonne: 1 },
+          { q: "Syllabe 2", dire: "dra", choix: ["dra", "dar", "da"], bonne: 0 },
+          { q: "Syllabe 3", dire: "bre", choix: ["ber", "be", "bre"], bonne: 2 },
+          { q: "Syllabe 4", dire: "cru", choix: ["cru", "cur", "cu"], bonne: 0 },
+          { q: "Syllabe 5", dire: "trou", choix: ["tour", "trou", "tou"], bonne: 1 },
+          { q: "Syllabe 6", dire: "pro", choix: ["por", "po", "pro"], bonne: 2 },
+          { q: "Syllabe 7", dire: "vri", choix: ["vri", "vir", "fri"], bonne: 0 },
+          { q: "Syllabe 8", dire: "brou", choix: ["bour", "prou", "brou"], bonne: 2 },
+          { q: "Syllabe 9", dire: "crè", choix: ["crè", "cè", "grè"], bonne: 0 },
+        ],
+      },
+      {
+        type: "qcm",
+        titre: "🧩 Quelles lettres manquent ?",
+        consigne: "Regarde le dessin, appuie sur 🔊 et choisis les lettres qui manquent.",
+        questions: [
+          { q: "🌳 un ar__e", dire: "un arbre", choix: ["br", "dr", "tr"], bonne: 0 },
+          { q: "🦀 le __abe", dire: "le crabe", choix: ["tr", "cr", "br"], bonne: 1 },
+          { q: "🍟 des __ites", dire: "des frites", choix: ["fr", "vr", "pr"], bonne: 0 },
+          { q: "🟣 la __une (un fruit violet)", dire: "la prune", choix: ["br", "tr", "pr"], bonne: 2 },
+          { q: "😢 __iste", dire: "triste", choix: ["tr", "dr", "cr"], bonne: 0 },
+          { q: "📕 le li__e", dire: "le livre", choix: ["fr", "vr", "br"], bonne: 1 },
+          { q: "🖼️ un ca__e", dire: "un cadre", choix: ["tr", "br", "dr"], bonne: 2 },
+          { q: "🐊 le __ocodile", dire: "le crocodile", choix: ["cr", "gr", "tr"], bonne: 0 },
+          { q: "👦 le __ère", dire: "le frère", choix: ["vr", "fr", "pr"], bonne: 1 },
+        ],
+      },
+      {
+        type: "qcm",
+        titre: "🔍 Je trouve le mot",
+        consigne: "Appuie sur 🔊 et trouve le mot que tu entends.",
+        questions: [
+          { q: "Mot 1", dire: "un drap", choix: ["un drap", "un rat", "un tapis"], bonne: 0 },
+          { q: "Mot 2", dire: "propre", choix: ["poivre", "propre", "pauvre"], bonne: 1 },
+          { q: "Mot 3", dire: "ouvrir", choix: ["courir", "couvrir", "ouvrir"], bonne: 2 },
+          { q: "Mot 4", dire: "couvrir", choix: ["couvrir", "ouvrir", "courir"], bonne: 0 },
+          { q: "Mot 5", dire: "le trône", choix: ["le tronc", "le trône", "le tram"], bonne: 1 },
+          { q: "Mot 6", dire: "une brebis", choix: ["une brebis", "une souris", "un tapis"], bonne: 0 },
+          { q: "Mot 7", dire: "les crêpes", choix: ["les crèmes", "les guêpes", "les crêpes"], bonne: 2 },
+        ],
+      },
+      {
+        type: "trous",
+        titre: "✏️ Je complète la phrase",
+        consigne: "Relis les phrases de la page 46 et écris le mot qui manque.",
+        phrases: [
+          "Dans l'arbre, Bruno trouve une [prune].",
+          "Il y a une brebis dans le [pré].",
+          "Des brebis et des chèvres broutent dans le [pré].",
+          "Frida adore les crêpes avec de la [crème].",
+        ],
+      },
+      {
+        type: "vraifaux",
+        titre: "✅ Vrai ou faux ?",
+        consigne: "Relis les phrases et réfléchis bien !",
+        questions: [
+          { q: "Bruno trouve une prune dans l'arbre.", vrai: true },
+          { q: "Les brebis broutent dans la piscine.", vrai: false },
+          { q: "Frida adore les crêpes.", vrai: true },
+          { q: "Frida préfère les crêpes avec de la crème.", vrai: false },
+          { q: "Les prunes de Bruno sont très mûres.", vrai: true },
+        ],
+      },
+
+      // Évaluation calcul mental jeudi
+      {
+        type: "info",
+        titre: "🏆 Je m'entraîne pour l'évaluation de jeudi",
+        texte: "<p>Jeudi, il y a une évaluation de calcul mental. Relis les leçons dans « Les devoirs », puis fais ces jeux un peu chaque soir jusqu'à jeudi. 💪</p>",
+      },
+      {
+        type: "trous",
+        titre: "➕ J'ajoute 1",
+        consigne: "Ajouter 1, c'est dire le nombre suivant.",
+        phrases: ["7 + 1 = [8]", "12 + 1 = [13]", "19 + 1 = [20]", "26 + 1 = [27]", "39 + 1 = [40]", "48 + 1 = [49]", "55 + 1 = [56]", "68 + 1 = [69]"],
+      },
+      {
+        type: "trous",
+        titre: "➖ J'enlève 1",
+        consigne: "Enlever 1, c'est dire le nombre juste avant.",
+        phrases: ["9 − 1 = [8]", "14 − 1 = [13]", "20 − 1 = [19]", "31 − 1 = [30]", "40 − 1 = [39]", "47 − 1 = [46]", "60 − 1 = [59]", "65 − 1 = [64]"],
+      },
+      {
+        type: "qcm",
+        titre: "🎯 + 1 ou − 1 ?",
+        consigne: "Choisis le bon résultat.",
+        questions: [
+          { q: "29 + 1 = ?", choix: ["28", "30", "20"], bonne: 1 },
+          { q: "50 − 1 = ?", choix: ["49", "51", "40"], bonne: 0 },
+          { q: "16 − 1 = ?", choix: ["17", "61", "15"], bonne: 2 },
+          { q: "43 + 1 = ?", choix: ["44", "42", "34"], bonne: 0 },
+          { q: "30 − 1 = ?", choix: ["31", "20", "29"], bonne: 2 },
+          { q: "59 + 1 = ?", choix: ["58", "60", "50"], bonne: 1 },
+        ],
+      },
+      {
+        type: "trous",
+        titre: "❤️ Les doubles par cœur",
+        consigne: "Écris le résultat le plus vite possible.",
+        phrases: ["1 + 1 = [2]", "3 + 3 = [6]", "5 + 5 = [10]", "2 + 2 = [4]", "4 + 4 = [8]", "7 + 7 = [14]", "6 + 6 = [12]", "9 + 9 = [18]", "8 + 8 = [16]", "10 + 10 = [20]"],
+      },
+      {
+        type: "qcm",
+        titre: "👯 Le double de…",
+        consigne: "Appuie sur 🔊 et choisis la bonne réponse.",
+        questions: [
+          { q: "Le double de 4 ?", dire: "Quel est le double de 4 ?", choix: ["6", "8", "44"], bonne: 1 },
+          { q: "Le double de 6 ?", dire: "Quel est le double de 6 ?", choix: ["12", "7", "10"], bonne: 0 },
+          { q: "Le double de 8 ?", dire: "Quel est le double de 8 ?", choix: ["18", "9", "16"], bonne: 2 },
+          { q: "Le double de 3 ?", dire: "Quel est le double de 3 ?", choix: ["6", "5", "9"], bonne: 0 },
+          { q: "Le double de 7 ?", dire: "Quel est le double de 7 ?", choix: ["15", "14", "17"], bonne: 1 },
+          { q: "Le double de 9 ?", dire: "Quel est le double de 9 ?", choix: ["19", "16", "18"], bonne: 2 },
+        ],
+      },
+      {
+        type: "trous",
+        titre: "🍰 La moitié de…",
+        consigne: "Pense aux doubles ! Écris la moitié.",
+        phrases: ["La moitié de 4, c'est [2].", "La moitié de 10, c'est [5].", "La moitié de 6, c'est [3].", "La moitié de 16, c'est [8].", "La moitié de 12, c'est [6].", "La moitié de 20, c'est [10].", "La moitié de 14, c'est [7].", "La moitié de 18, c'est [9]."],
+      },
+      {
+        type: "trous",
+        titre: "🏠 Les maisons des nombres",
+        consigne: "Complète pour trouver le bon nombre.",
+        phrases: ["3 + [7] = 10", "6 + [4] = 10", "8 + [2] = 10", "2 + [3] = 5", "4 + [2] = 6", "5 + [4] = 9", "3 + [5] = 8", "1 + [6] = 7"],
+      },
+    ];
+  </script>
+  <script src="../../assets/exercices.js"></script>
+  <script src="../../assets/brouillon.js"></script>
+</body>
+</html>
